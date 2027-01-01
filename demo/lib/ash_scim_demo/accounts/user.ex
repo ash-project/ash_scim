@@ -23,7 +23,7 @@ defmodule AshScimDemo.Accounts.User do
   end
 
   scim do
-    map :userName, attribute: :email
+    map :userName, attribute: :user_name
     map :active, attribute: :active
     map :externalId, attribute: :scim_external_id
 
@@ -86,7 +86,9 @@ defmodule AshScimDemo.Accounts.User do
 
   attributes do
     uuid_primary_key :id
-    attribute :email, :ci_string, allow_nil?: false, public?: true
+    attribute :user_name, :ci_string, allow_nil?: false, public?: true
+    # Mirrors the primary entry in `emails`, which SCIM clients may omit.
+    attribute :email, :ci_string, public?: true
     attribute :active, :boolean, default: true, public?: true
     attribute :first_name, :string, public?: true
     attribute :last_name, :string, public?: true
@@ -101,6 +103,7 @@ defmodule AshScimDemo.Accounts.User do
   end
 
   identities do
+    identity :unique_user_name, [:user_name]
     identity :unique_email, [:email]
   end
 end

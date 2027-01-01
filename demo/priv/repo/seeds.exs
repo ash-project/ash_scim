@@ -16,6 +16,7 @@ user =
     {:ok, nil} ->
       User
       |> Ash.Changeset.for_create(:create, %{
+        user_name: email,
         email: email,
         active: true,
         first_name: "SCIM",
